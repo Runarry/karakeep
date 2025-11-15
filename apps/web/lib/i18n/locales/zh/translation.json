@@ -478,6 +478,8 @@
   "lists": {
     "all_lists": "所有列表",
     "favourites": "收藏",
+    "unclassified": "未分类",
+    "unclassified_description": "不在任何列表中的书签",
     "new_list": "新列表",
     "new_nested_list": "新嵌套列表",
     "merge_list": "合并列表",

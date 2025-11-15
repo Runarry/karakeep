@@ -470,6 +470,8 @@
   "lists": {
     "all_lists": "All Lists",
     "favourites": "Favourites",
+    "unclassified": "Unclassified",
+    "unclassified_description": "Bookmarks not in any list",
     "new_list": "New List",
     "edit_list": "Edit List",
     "share_list": "Share List",

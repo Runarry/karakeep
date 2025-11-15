@@ -56,6 +56,13 @@ export default function AllLists({
         linkClassName="py-0.5"
         className="px-0.5"
       />
+      <SidebarItem
+        logo={<span className="text-lg">📤</span>}
+        name={t("lists.unclassified")}
+        path={`/dashboard/unclassified`}
+        linkClassName="py-0.5"
+        className="px-0.5"
+      />
       <CollapsibleBookmarkLists
         initialData={initialData.lists}
         isOpenFunc={isNodeOpen}

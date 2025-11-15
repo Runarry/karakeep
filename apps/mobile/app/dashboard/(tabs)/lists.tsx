@@ -102,6 +102,15 @@ export default function Lists() {
       collapsed: false,
     },
     {
+      id: "unclassified",
+      logo: "📤",
+      name: "Unclassified",
+      href: "/dashboard/unclassified",
+      level: 0,
+      numChildren: 0,
+      collapsed: false,
+    },
+    {
       id: "arch",
       logo: "🗄️",
       name: "Archive",
