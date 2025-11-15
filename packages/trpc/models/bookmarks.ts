@@ -10,6 +10,7 @@ import {
   inArray,
   lt,
   lte,
+  notExists,
   or,
 } from "drizzle-orm";
 import invariant from "tiny-invariant";
@@ -137,19 +138,26 @@ export class Bookmark implements PrivacyAware {
                     ),
                 )
               : undefined,
-            input.listId !== undefined
-              ? exists(
+            input.unclassified === true
+              ? notExists(
                   ctx.db
                     .select()
                     .from(bookmarksInLists)
-                    .where(
-                      and(
-                        eq(bookmarksInLists.bookmarkId, bookmarks.id),
-                        eq(bookmarksInLists.listId, input.listId),
-                      ),
-                    ),
+                    .where(eq(bookmarksInLists.bookmarkId, bookmarks.id)),
                 )
-              : undefined,
+              : input.listId !== undefined
+                ? exists(
+                    ctx.db
+                      .select()
+                      .from(bookmarksInLists)
+                      .where(
+                        and(
+                          eq(bookmarksInLists.bookmarkId, bookmarks.id),
+                          eq(bookmarksInLists.listId, input.listId),
+                        ),
+                      ),
+                  )
+                : undefined,
             input.cursor
               ? input.sortOrder === "asc"
                 ? or(
